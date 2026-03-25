@@ -1,0 +1,146 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111c35;
+  --panel-alt: #17264a;
+  --border: #2f3d5d;
+  --text: #e6edf7;
+  --muted: #9fb0cc;
+  --primary: #f4b942;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 80% -20%, rgba(244, 185, 66, 0.3), transparent 30%),
+    linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", serif;
+  margin-top: 0;
+}
+
+.admin-wrap {
+  width: min(1100px, 92%);
+  margin: 2rem auto;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel), var(--panel-alt));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin: 0.5rem 0 0.2rem;
+  color: var(--muted);
+}
+
+input,
+textarea,
+button {
+  width: 100%;
+  font: inherit;
+  border-radius: 10px;
+}
+
+input,
+textarea {
+  border: 1px solid var(--border);
+  background: #0f1a32;
+  color: var(--text);
+  padding: 0.7rem;
+}
+
+button {
+  margin-top: 0.8rem;
+  border: none;
+  background: var(--primary);
+  color: #1b1b1b;
+  padding: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.danger {
+  width: auto;
+  background: var(--danger);
+  color: #fff;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.list-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.8rem;
+  background: #0e1930;
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.item-actions button {
+  width: auto;
+  margin-top: 0;
+  padding: 0.45rem 0.8rem;
+}
+
+.item-actions .delete {
+  background: var(--danger);
+  color: #fff;
+}
+
+.state {
+  color: var(--muted);
+  min-height: 1rem;
+}
+
+.state.error {
+  color: var(--danger);
+}
+
+.state.success {
+  color: var(--success);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

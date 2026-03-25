@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body>
+    <main class="admin-wrap">
+      <section class="card" id="authSection">
+        <h1>Admin Login</h1>
+        <form id="loginForm">
+          <label for="adminEmail">Email</label>
+          <input id="adminEmail" name="email" type="email" required />
+
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" name="password" type="password" required />
+
+          <button type="submit">Login</button>
+          <p id="loginState" class="state"></p>
+        </form>
+      </section>
+
+      <section id="dashboardSection" class="hidden">
+        <header class="dashboard-header card">
+          <h2>Portfolio CMS</h2>
+          <button id="logoutBtn" class="danger">Logout</button>
+        </header>
+
+        <div class="grid two-col">
+          <article class="card">
+            <h3>Manage Skills</h3>
+            <form id="skillForm">
+              <input type="hidden" id="skillId" />
+              <label for="skillName">Skill Name</label>
+              <input id="skillName" required />
+
+              <label for="skillLevel">Level (1-100)</label>
+              <input id="skillLevel" type="number" min="1" max="100" required />
+
+              <button type="submit">Save Skill</button>
+              <p id="skillState" class="state"></p>
+            </form>
+            <div id="skillsList" class="list"></div>
+          </article>
+
+          <article class="card">
+            <h3>Manage Projects</h3>
+            <form id="projectForm">
+              <input type="hidden" id="projectId" />
+
+              <label for="projectTitle">Title</label>
+              <input id="projectTitle" required />
+
+              <label for="projectDescription">Description</label>
+              <textarea id="projectDescription" rows="3" required></textarea>
+
+              <label for="projectTechStack">Tech Stack (comma-separated)</label>
+              <input id="projectTechStack" required />
+
+              <label for="projectLink">Project Link</label>
+              <input id="projectLink" type="url" required />
+
+              <label for="projectImage">Project Image</label>
+              <input id="projectImage" type="file" accept="image/png,image/jpeg,image/webp" />
+
+              <button type="submit">Save Project</button>
+              <p id="projectState" class="state"></p>
+            </form>
+            <div id="projectsList" class="list"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <h3>Contact Messages (Admin Only)</h3>
+          <p id="messagesState" class="state"></p>
+          <div id="messagesList" class="list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/admin.js"></script>
+  </body>
+</html>
