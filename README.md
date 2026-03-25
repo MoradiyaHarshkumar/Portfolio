@@ -140,6 +140,8 @@ For production, update `API_BASE_URL` to your deployed backend URL.
 
 Required keys:
 
+Note: The values below are placeholders only. Use your real credentials in `backend/.env` locally and never commit that file.
+
 ```env
 NODE_ENV=development
 PORT=5000
